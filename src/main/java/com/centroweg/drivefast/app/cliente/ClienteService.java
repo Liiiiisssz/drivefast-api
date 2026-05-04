@@ -3,6 +3,7 @@ package com.centroweg.drivefast.app.cliente;
 import com.centroweg.drivefast.app.cliente.dto.ClienteCreateDTO;
 import com.centroweg.drivefast.app.cliente.dto.ClienteResponseDTO;
 import com.centroweg.drivefast.app.cliente.dto.ClienteUpdateDTO;
+import com.centroweg.drivefast.app.cliente.dto.RelatorioGastoDTO;
 import com.centroweg.drivefast.app.mensagem.dto.MensagemDTO;
 import com.centroweg.drivefast.domain.entities.Cliente;
 import com.centroweg.drivefast.domain.repository.ClienteRepository;
@@ -51,5 +52,11 @@ public class ClienteService {
         }
         repository.deleteById(id);
         return new MensagemDTO("Cliente excluido com sucesso");
+    }
+
+    public List<RelatorioGastoDTO> relatorioGasto(){
+        return repository.relatorioGastos().stream()
+                .map(mapper::toRelatorioGastoDTO)
+                .toList();
     }
 }
